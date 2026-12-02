@@ -38,4 +38,6 @@ public interface ProductRepository {
     Product productMaxWithReverseName();
 
     List<Product> productWithA();
+
+    int totalWhereEndAB();
 }

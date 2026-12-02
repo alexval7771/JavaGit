@@ -358,5 +358,15 @@ public class ProductRepositoryImple implements ProductRepository{
         return products1;
     }
 
+    @Override
+    public int totalWhereEndAB() {
+        int total = products.stream()
+                .filter(e -> e.getName().startsWith("A"))
+                .filter(e -> e.getName().endsWith("b"))
+                .mapToInt(e -> e.getPrice())
+                .sum();
+        return total;
+    }
+
 
 }
