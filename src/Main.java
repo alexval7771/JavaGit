@@ -3,9 +3,9 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Product product = new Product(1, "Cucumber", 11002, 10 , true);
-        Product product1 = new Product(2, "Tomata", 4005, 20 , false);
-        Product product2 = new Product(3, "Potata", -3004, 30, true);
+        Product product = new Product(1, "Cucumber", 100, 10 , true);
+        Product product1 = new Product(2, "Tomata", 200, 20 , false);
+        Product product2 = new Product(3, "Aotatb", 300, 30, true);
         List<Product> products = new ArrayList<>();
         products.add(product);
         products.add(product1);
@@ -38,9 +38,11 @@ public class Main {
         /*Product product3 = productRepositoryImple.productMaxWithReverseName();
         System.out.println(product3.toString());*/
 
-        List<Product> products1 = productRepositoryImple.productWithA();
-        System.out.println(products1);
+        /*List<Product> products1 = productRepositoryImple.productWithA();
+        System.out.println(products1);*/
 
+        int total = productRepositoryImple.totalWhereEndAB();
+        System.out.println(total);
 
     }
 }
