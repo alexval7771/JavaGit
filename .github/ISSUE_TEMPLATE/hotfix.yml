@@ -1,0 +1,54 @@
+name: Hotfix (Срочное исправление)
+description: Критическая ошибка на продакшене, требующая немедленного исправления
+title: "[HOTFIX]: "
+labels: ["hotfix", "critical", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Используйте этот шаблон **только** для критических сбоев в продакшене. Для обычных багов используйте стандартный Bug Report.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что сломалось? (Суть проблемы)
+      description: Кратко и четко опишите сбой и его влияние на пользователей или бизнес.
+      placeholder: Пользователи не могут завершить оплату картой, падает 500 ошибка.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги для воспроизведения
+      description: Как быстро воспроизвести проблему?
+      placeholder: |
+        1. Перейти в корзину
+        2. Нажать «Оплатить»
+        3. Увидеть экран ошибки
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи, трассировка ошибок или скриншоты
+      description: Вставьте ссылки на Sentry/Datadog, логи сервера или скриншоты.
+      render: shell
+
+  - type: input
+    id: affected_version
+    attributes:
+      label: Версия / Ветка с ошибкой
+      placeholder: v2.4.1 / main
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Чек-лист перед закрытием
+      options:
+        - label: Фикс протестирован локально / на стейджинге
+        - label: Написаны или обновлены тесты
+        - label: Изменения смержены в `main` и `develop` (или текущую релизную ветку)
