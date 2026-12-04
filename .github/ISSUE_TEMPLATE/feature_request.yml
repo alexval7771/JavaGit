@@ -1,0 +1,50 @@
+name: Feature Request (Новая фича)
+description: Предложение по добавлению новой функциональности или улучшению
+title: "[FEAT]: "
+labels: ["enhancement", "feature"]
+body:
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Какую проблему решает эта фича?
+      description: Опишите контекст и боль пользователя или команды (User Story).
+      placeholder: Как [роль], я хочу [действие], чтобы [ожидаемый результат].
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Как именно это должно работать? Опишите ожидаемое поведение.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Критерии приемки (Acceptance Criteria)
+      description: По каким условиям мы поймем, что задача выполнена полностью?
+      placeholder: |
+        - [ ] Добавлена кнопка экспорта в CSV
+        - [ ] Файл скачивается в кодировке UTF-8
+        - [ ] Покрыто unit-тестами
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Приоритет
+      options:
+        - Низкий (Nice to have)
+        - Средний (Нужно в ближайших спринтах)
+        - Высокий (Блокирует другие задачи / важный релиз)
+    validations:
+      required: true
+
+  - type: textarea
+    id: design_links
+    attributes:
+      label: Макеты, ссылки и дополнительный контекст
+      description: Ссылки на Figma, документацию API, референсы или обсуждения.
