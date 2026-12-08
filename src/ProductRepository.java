@@ -40,4 +40,7 @@ public interface ProductRepository {
     List<Product> productWithA();
 
     int totalWhereEndAB();
+
+    List<Product> whereThreeNumber();
+
 }
