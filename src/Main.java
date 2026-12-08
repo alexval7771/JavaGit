@@ -3,9 +3,9 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Product product = new Product(1, "Cucum123ber", 100, 10 , true);
-        Product product1 = new Product(2, "Tomata", 200, 20 , false);
-        Product product2 = new Product(3, "Aot324atb", 300, 30, true);
+        Product product = new Product(1, "Cucum124ber", 100, 10 , true);
+        Product product1 = new Product(2, "Toma15ta", 200, 20 , false);
+        Product product2 = new Product(3, "Aot624atb", 300, 30, true);
         List<Product> products = new ArrayList<>();
         products.add(product);
         products.add(product1);
