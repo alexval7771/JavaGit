@@ -368,5 +368,22 @@ public class ProductRepositoryImple implements ProductRepository{
         return total;
     }
 
+    @Override
+    public List<Product> whereThreeNumber() {
+        List<Product> products1 = new ArrayList<>();
+        for (Product product : products) {
+            int count = 0;
+            for (int i = 0; i < product.getName().length(); i++) {
+                if (Character.isDigit(product.getName().charAt(i))) {
+                    count++;
+                }
+            }
+            if (count == 3) {
+                products1.add(product);
+            }
+        }
+        return products1;
+    }
+
 
 }
