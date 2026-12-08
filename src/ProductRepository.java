@@ -43,4 +43,6 @@ public interface ProductRepository {
 
     List<Product> whereThreeNumber();
 
+    int totalWhereThreeNumber();
+
 }

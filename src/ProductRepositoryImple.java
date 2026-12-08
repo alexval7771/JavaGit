@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductRepositoryImple implements ProductRepository{
+public class ProductRepositoryImple implements ProductRepository {
     List<Product> products;
 
     ProductRepositoryImple(List<Product> products) {
@@ -10,6 +10,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод ведет поиск по id продукта
+     *
      * @param id id для поиска продукта
      * @return Возвращает найденный продукт
      */
@@ -27,6 +28,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Этот метод находит самого дорогого продукта
+     *
      * @return Возвращает продукт , у которого самая высокая цена
      */
     @Override
@@ -44,6 +46,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод сумирует все цены продуктов
+     *
      * @return Возвращает сумму цен продуктов
      */
     @Override
@@ -57,6 +60,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод сумирует цены самого дорогого продукта и самого дешевого
+     *
      * @return озвращает суммы цен , самого дорогого и самого дешевого
      */
     @Override
@@ -77,8 +81,9 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод ищет продукты , которые находятся в диапазоне цен
+     *
      * @param from от
-     * @param to до
+     * @param to   до
      * @return Возвращает количество продуктов , которыые подходят под условие
      */
     @Override
@@ -94,6 +99,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод ищет продуктов с отрицательной ценой
+     *
      * @return Возвращает количество продуктов с отрицательной ценой
      */
     @Override
@@ -109,6 +115,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод преобразует отрицательную цену продукта , в положительную
+     *
      * @return Возвращает лист продуктов с преобразованной ценой
      */
     @Override
@@ -125,6 +132,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод ведет поиск по имени , которое приходит в аргументе
+     *
      * @param name to find product
      * @return Возвращает найденный продукт
      */
@@ -141,6 +149,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод ищет минимальный продукт по цене
+     *
      * @return Возвращает минимальный продукт
      */
 
@@ -159,6 +168,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод проверяет кончается ли слово на букву 'a'
+     *
      * @return Количетсво продуктов у которых окончание 'а'
      */
     @Override
@@ -174,6 +184,7 @@ public class ProductRepositoryImple implements ProductRepository{
 
     /**
      * Данный метод переворачивает цену у всех продуктов , и возвращает лист измененных
+     *
      * @return Лист измененных продуктов
      */
     @Override
@@ -185,7 +196,7 @@ public class ProductRepositoryImple implements ProductRepository{
         for (Product product : products) {
             String price = product.getPrice() + "";
             String empty = "";
-            for (int i = price.length()-1; i >=0 ; i--) {
+            for (int i = price.length() - 1; i >= 0; i--) {
                 empty = empty + price.charAt(i);
             }
             product.setPrice(Integer.parseInt(empty));
@@ -245,7 +256,7 @@ public class ProductRepositoryImple implements ProductRepository{
             total = total + product.getPrice();
         }
 
-        System.out.println("max:" + max + " min:" + min + " average:" + total / products.size() );
+        System.out.println("max:" + max + " min:" + min + " average:" + total / products.size());
     }
 
     @Override
@@ -270,10 +281,10 @@ public class ProductRepositoryImple implements ProductRepository{
         String minPrice = minProduct.getPrice() + "";
         String emptyMax = "";
         String emptyMin = "";
-            for (int i = maxPrice.length()-1; i >=0 ; i--) {
-                emptyMax = emptyMax + maxPrice.charAt(i);
-            }
-        for (int i = minPrice.length()-1; i >=0 ; i--) {
+        for (int i = maxPrice.length() - 1; i >= 0; i--) {
+            emptyMax = emptyMax + maxPrice.charAt(i);
+        }
+        for (int i = minPrice.length() - 1; i >= 0; i--) {
             emptyMin = emptyMin + minPrice.charAt(i);
         }
         maxProduct.setPrice(Integer.parseInt(emptyMax));
@@ -281,7 +292,7 @@ public class ProductRepositoryImple implements ProductRepository{
         maxMinProduct.add(maxProduct);
         maxMinProduct.add(minProduct);
         return maxMinProduct;
-     }
+    }
 
     @Override
     public List<Product> ifItsBu() {
@@ -330,11 +341,11 @@ public class ProductRepositoryImple implements ProductRepository{
         String sp = productMax.getName().substring(productMax.getName().length() / 2);
         String reverse = "";
         for (Product product : products) {
-            for (int i = product.getName().length()-1; i >=0 ; i--) {
+            for (int i = product.getName().length() - 1; i >= 0; i--) {
                 reverse = reverse + product.getName().charAt(i);
             }
         }
-        productMax.setName(fp + " - " +  reverse + " - " + sp);
+        productMax.setName(fp + " - " + reverse + " - " + sp);
         return productMax;
     }
 
@@ -343,12 +354,12 @@ public class ProductRepositoryImple implements ProductRepository{
         List<Product> products1 = new ArrayList<>();
         for (Product product : products) {
             String newName = "";
-            for (int i = 0; i < product.getName().length() ; i++) {
+            for (int i = 0; i < product.getName().length(); i++) {
                 if (product.getName().charAt(i) == 'a') {
                     for (int j = 0; j < product.getName().length(); j++) {
                         newName += 'a';
                     }
-                }else {
+                } else {
                     newName += product.getName().charAt(i);
                 }
             }
@@ -385,5 +396,20 @@ public class ProductRepositoryImple implements ProductRepository{
         return products1;
     }
 
-
+    @Override
+    public int totalWhereThreeNumber() {
+        int total = 0;
+        for (Product product : products) {
+            int count = 0;
+            for (int i = 0; i < product.getName().length(); i++) {
+                if (Character.isDigit(product.getName().charAt(i)))
+                    count++;
+            }
+            if (count == 3) {
+                total = total + product.getPrice();
+            }
+        }
+        return total;
+    }
 }
+

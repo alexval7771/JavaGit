@@ -44,8 +44,10 @@ public class Main {
         /*int total = productRepositoryImple.totalWhereEndAB();
         System.out.println(total);*/
 
-        List<Product> products1 = productRepositoryImple.whereThreeNumber();
-        System.out.println(products1);
+        /*List<Product> products1 = productRepositoryImple.whereThreeNumber();
+        System.out.println(products1);*/
 
+        int total = productRepositoryImple.totalWhereThreeNumber();
+        System.out.println(total);
     }
 }
