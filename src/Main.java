@@ -3,9 +3,9 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Product product = new Product(1, "Cucum124ber", 100, 10 , true);
-        Product product1 = new Product(2, "Toma15ta", 200, 20 , false);
-        Product product2 = new Product(3, "Aot624atb", 300, 30, true);
+        Product product = new Product(1, "Cucum124ber", 1006, 10 , true);
+        Product product1 = new Product(2, "Toma15ta", 2008, 20 , false);
+        Product product2 = new Product(3, "Aot624atb", 3009, 30, true);
         List<Product> products = new ArrayList<>();
         products.add(product);
         products.add(product1);
@@ -44,8 +44,11 @@ public class Main {
         /*int total = productRepositoryImple.totalWhereEndAB();
         System.out.println(total);*/
 
-        List<Product> products1 = productRepositoryImple.whereThreeNumber();
+        /*List<Product> products1 = productRepositoryImple.whereThreeNumber();
         System.out.println(products1);
+*/
 
+        Product product3 = productRepositoryImple.reversePriceDeleteZero(3);
+        System.out.println(product3);
     }
 }

@@ -385,5 +385,30 @@ public class ProductRepositoryImple implements ProductRepository{
         return products1;
     }
 
-
+    @Override
+    public Product reversePriceDeleteZero(int id) {
+        Product product1 = null;
+        for (Product product : products) {
+            if (product.getId() == id) {
+                product1 = product;
+                break;
+            }
+        }
+            String price = product1.getPrice() + "";
+            String box = "";
+            String box1 = "";
+            for (int i = 0; i < price.length(); i++) {
+                if (price.charAt(i) == '0') {
+                    box = box + "";
+                } else {
+                    box = box + price.charAt(i);
+                }
+            }
+            for (int i = box.length()-1; i >=0 ; i--) {
+                box1 = box1 + box.charAt(i);
+            }
+            product1.setPrice(Integer.parseInt(box1));
+        return product1;
+    }
+    
 }

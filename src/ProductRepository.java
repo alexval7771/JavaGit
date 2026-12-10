@@ -43,4 +43,5 @@ public interface ProductRepository {
 
     List<Product> whereThreeNumber();
 
+    Product reversePriceDeleteZero(int id);
 }
